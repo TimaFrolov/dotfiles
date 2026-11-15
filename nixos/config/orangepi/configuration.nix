@@ -18,6 +18,7 @@
     ../../services/nginx.nix
     ../../services/rustfs.nix
     inputs.agenix.nixosModules.default
+    ../../services/pterodactyl.nix
   ];
 
   networking.hostName = "orangepi";

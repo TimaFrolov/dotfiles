@@ -67,6 +67,14 @@
       url = ./secrets;
       flake = false;
     };
+
+    # Services
+    pterodactyl = {
+      url = ./nixos/services/pterodactyl;
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.systems.follows = "systems";
+      inputs.flake-parts.follows = "flake-parts";
+    };
   };
 
   outputs =

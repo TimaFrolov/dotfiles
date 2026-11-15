@@ -212,6 +212,87 @@
         "type": "github"
       }
     },
+    "pterodactyl": {
+      "inputs": {
+        "flake-parts": [
+          "flake-parts"
+        ],
+        "nixpkgs": [
+          "nixpkgs"
+        ],
+        "pterodactyl-panel": "pterodactyl-panel",
+        "pterodactyl-wings": "pterodactyl-wings",
+        "systems": [
+          "systems"
+        ]
+      },
+      "locked": {
+        "path": "nixos/services/pterodactyl",
+        "type": "path"
+      },
+      "original": {
+        "path": "nixos/services/pterodactyl",
+        "type": "path"
+      },
+      "parent": []
+    },
+    "pterodactyl-panel": {
+      "inputs": {
+        "flake-parts": [
+          "pterodactyl",
+          "flake-parts"
+        ],
+        "nixpkgs": [
+          "pterodactyl",
+          "nixpkgs"
+        ],
+        "systems": [
+          "pterodactyl",
+          "systems"
+        ]
+      },
+      "locked": {
+        "lastModified": 1792596146,
+        "narHash": "sha256-gtcX5VXYOccWE1eHQkKTlkol101SnQCc6EXkjNvPi0Q=",
+        "owner": "pterodactyl",
+        "repo": "panel",
+        "rev": "90b2aa87469da4fffd941b3c99f3c1ca48a01b78",
+        "type": "github"
+      },
+      "original": {
+        "owner": "pterodactyl",
+        "ref": "v1.15.2",
+        "repo": "panel",
+        "type": "github"
+      }
+    },
+    "pterodactyl-wings": {
+      "inputs": {
+        "flake-parts": [
+          "pterodactyl",
+          "flake-parts"
+        ],
+        "nixpkgs": [
+          "pterodactyl",
+          "nixpkgs"
+        ],
+        "treefmt-nix": "treefmt-nix"
+      },
+      "locked": {
+        "lastModified": 1794417828,
+        "narHash": "sha256-7Nxx1m+cdchsEUnSVCFDXGj8cvguAE3//0s51J6uy1s=",
+        "owner": "pterodactyl",
+        "repo": "wings",
+        "rev": "3236480d078c09b823b8a8f21dab76c4029608a5",
+        "type": "github"
+      },
+      "original": {
+        "owner": "pterodactyl",
+        "ref": "v1.13.5",
+        "repo": "wings",
+        "type": "github"
+      }
+    },
     "root": {
       "inputs": {
         "agenix": "agenix",
@@ -224,6 +305,7 @@
         "nixpkgs-patcher": "nixpkgs-patcher",
         "nixvim": "nixvim",
         "opencode": "opencode",
+        "pterodactyl": "pterodactyl",
         "secrets": "secrets",
         "systems": "systems",
         "waybar": "waybar"
@@ -253,6 +335,28 @@
       "original": {
         "owner": "nix-systems",
         "repo": "default-linux",
+        "type": "github"
+      }
+    },
+    "treefmt-nix": {
+      "inputs": {
+        "nixpkgs": [
+          "pterodactyl",
+          "pterodactyl-wings",
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1768158989,
+        "narHash": "sha256-67vyT1+xClLldnumAzCTBvU0jLZ1YBcf4vANRWP3+Ak=",
+        "owner": "numtide",
+        "repo": "treefmt-nix",
+        "rev": "e96d59dff5c0d7fddb9d113ba108f03c3ef99eca",
+        "type": "github"
+      },
+      "original": {
+        "owner": "numtide",
+        "repo": "treefmt-nix",
         "type": "github"
       }
     },
