@@ -23,6 +23,10 @@
 
     # nixpkgs patches
     nixpkgs-patcher.url = "github:gepbird/nixpkgs-patcher";
+    nixpkgs-patch-jvb-fix = {
+      url = "https://github.com/NixOS/nixpkgs/pull/589904.diff";
+      flake = false;
+    };
 
     # Home manager, development inputs, GUI packages
     home-manager = {
@@ -52,10 +56,10 @@
     };
 
     # Other packages
-    opencode = {
-      url = "github:anomalyco/opencode?ref=v1.19.5";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
+    # opencode = {
+    #   url = "github:anomalyco/opencode?ref=v1.19.5";
+    #   inputs.nixpkgs.follows = "nixpkgs";
+    # };
 
     # Secret management
     agenix = {
@@ -89,7 +93,7 @@
       jail-nix,
       nixvim,
       waybar,
-      opencode,
+      # opencode,
       agenix,
       ...
     }:
@@ -102,7 +106,7 @@
           nixpkgs.overlays = [
             waybar.overlays.default
             agenix.overlays.default
-            opencode.overlays.default
+            # opencode.overlays.default
           ];
         }
         ./nixos/package/options.nix
