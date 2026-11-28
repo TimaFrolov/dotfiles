@@ -27,4 +27,8 @@
       };
     };
   };
+
+  config = lib.mkIf config.tima.dev.enable {
+    nixpkgs.config.allowUnfreePackages = [ "crush" ];
+  };
 }

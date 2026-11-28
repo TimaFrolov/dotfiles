@@ -34,4 +34,4 @@ Modifier keys are reserved per layer. Never use a reserved modifier in a differe
 
 - **Alt** — reserved for tmux (prefix keys, window/pane navigation)
 - **Ctrl+Alt** — reserved for the terminal emulator (alacritty: font size, window actions)
-- **Ctrl** — reserved for specific programs (neovim, opencode, lazygit, zsh, etc.)
+- **Ctrl** — reserved for specific programs (neovim, crush, lazygit, zsh, etc.)
