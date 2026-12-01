@@ -190,11 +190,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1794943345,
-        "narHash": "sha256-1d33ym1V/UxX9pcNbrpG0/P8riFHE8VuVAc3T8WN52I=",
+        "lastModified": 1796144102,
+        "narHash": "sha256-1Q4/kQGCXhRewg408edKgdHDvB6fpegLBnYVcMGySUg=",
         "owner": "nix-community",
         "repo": "nixvim",
-        "rev": "b67578f451bd779e79ec42f8153a403421a4b266",
+        "rev": "797020cc704076ce01f7ef762d542380b601b865",
         "type": "github"
       },
       "original": {
