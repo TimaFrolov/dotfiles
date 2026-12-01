@@ -10,9 +10,9 @@ let
         base
         (ro-bind "${pkgs.coreutils}/bin/env" "/usr/bin/env")
         (add-path "/usr/bin")
-        (fwd-env "TMUX")
-        (fwd-env "COLORTERM")
-        (fwd-env "LOCALE_ARCHIVE")
+        (try-fwd-env "TMUX")
+        (try-fwd-env "COLORTERM")
+        (try-fwd-env "LOCALE_ARCHIVE")
         (readonly (noescape ''"$LOCALE_ARCHIVE"''))
         bind-nix-store-runtime-closure
         fake-passwd
