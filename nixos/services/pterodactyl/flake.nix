@@ -8,12 +8,12 @@
     };
 
     pterodactyl-wings = {
-      url = "github:pterodactyl/wings?ref=v1.13.5";
+      url = "github:pterodactyl/wings?ref=v1.13.6";
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.flake-parts.follows = "flake-parts";
     };
     pterodactyl-panel = {
-      url = "github:pterodactyl/panel?ref=v1.15.2";
+      url = "github:pterodactyl/panel?ref=v1.15.3";
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.systems.follows = "systems";
       inputs.flake-parts.follows = "flake-parts";
@@ -37,7 +37,7 @@
           packages = {
             wings = pkgs.buildGo126Module {
               pname = "pterodactyl-wings";
-              version = "1.13.5";
+              version = "1.13.6";
               src = pterodactyl-wings;
               vendorHash = "sha256-98hvLcpcsZqC0DQ8JQ+xQ/OmvQ2fvO7neSBf3NHLlZw=";
 
@@ -45,7 +45,7 @@
             };
             panel-assets = pkgs.callPackage ./panel-assets.nix {
               src = pterodactyl-panel;
-              version = "1.15.2";
+              version = "1.15.3";
             };
             panel-unwrapped = pkgs.callPackage ./panel-unwrapped.nix {
               inherit (self'.packages) panel-assets;

@@ -19,7 +19,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
   composerVendor = php.mkComposerVendor {
     inherit (finalAttrs) pname src version;
     composerStrictValidation = true;
-    vendorHash = "sha256-cTsJsPopq94VojzzOxC7YEOOXRNf61i1xD20HjMTHOA=";
+    vendorHash = "sha256-QkAJSaOgBfBoMfoQyjY5tc4Q8z/P1b+qEimWygNLhFk=";
   };
 
   doCheck = false;

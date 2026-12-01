@@ -49,16 +49,16 @@
         ]
       },
       "locked": {
-        "lastModified": 1792596146,
-        "narHash": "sha256-gtcX5VXYOccWE1eHQkKTlkol101SnQCc6EXkjNvPi0Q=",
+        "lastModified": 1796069168,
+        "narHash": "sha256-dSJKgnTlkSSzzZxhuNemA6Q4OZoBmPkndE+H6tJnZr8=",
         "owner": "pterodactyl",
         "repo": "panel",
-        "rev": "90b2aa87469da4fffd941b3c99f3c1ca48a01b78",
+        "rev": "8fd1225e316c52b2b98a8706e3c35b5ecae01925",
         "type": "github"
       },
       "original": {
         "owner": "pterodactyl",
-        "ref": "v1.15.2",
+        "ref": "v1.15.3",
         "repo": "panel",
         "type": "github"
       }
@@ -74,16 +74,16 @@
         "treefmt-nix": "treefmt-nix"
       },
       "locked": {
-        "lastModified": 1794417828,
-        "narHash": "sha256-7Nxx1m+cdchsEUnSVCFDXGj8cvguAE3//0s51J6uy1s=",
+        "lastModified": 1796089107,
+        "narHash": "sha256-keyViWbPIcfcZi56xo53FrwXsAOsOSN8j2ziWKuzNpI=",
         "owner": "pterodactyl",
         "repo": "wings",
-        "rev": "3236480d078c09b823b8a8f21dab76c4029608a5",
+        "rev": "4ff4cae99a0c84c3823013ec91d381701d232a2d",
         "type": "github"
       },
       "original": {
         "owner": "pterodactyl",
-        "ref": "v1.13.5",
+        "ref": "v1.13.6",
         "repo": "wings",
         "type": "github"
       }
