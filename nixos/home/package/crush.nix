@@ -23,8 +23,26 @@ let
         --replace-fail '\u00a0\ufe0e' '\u00a0\u034f'
     '';
   });
+  crush-devshell = pkgs.writeShellApplication {
+    name = "crush-devshell";
+    runtimeInputs = [ osConfig.nix.package ];
+    text =
+      let
+        sys = pkgs.stdenv.hostPlatform.system;
+      in
+      ''
+        if [ -f flake.nix ] && (
+          nix eval --raw ".#devShells.${sys}.default.drvPath" >/dev/null 2>&1 ||
+            nix eval --raw ".#packages.${sys}.default.drvPath" >/dev/null 2>&1
+        ); then
+          exec nix develop --command ${lib.getExe crush-pkg} "$@"
+        else
+          exec ${lib.getExe crush-pkg} "$@"
+        fi
+      '';
+  };
   crush-sandbox =
-    (jail pkgs "crush" crush-pkg (
+    (jail pkgs "crush" crush-devshell (
       combinators:
       with combinators;
       lib.optional (osConfig.networking or { } ? hostName) (set-hostname osConfig.networking.hostName)
