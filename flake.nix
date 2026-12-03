@@ -1,7 +1,6 @@
 {
-  nixConfig.extra-experimental-features = [ "pipe-operators" ];
-
   nixConfig = {
+    extra-experimental-features = [ "pipe-operators" ];
     extra-substituters = [
       "https://cache.nixos-cuda.org"
       "http://desktop.timafrolov.me:5000"
@@ -125,6 +124,11 @@
             });
           }
           en_RU.nixosModules.default
+          {
+            nix.settings = {
+              inherit ((import "${self}/flake.nix").nixConfig) extra-substituters extra-trusted-public-keys;
+            };
+          }
         ];
       nixosSystem =
         attrs:
