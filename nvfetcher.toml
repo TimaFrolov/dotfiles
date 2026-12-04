@@ -1,0 +1,15 @@
+[wshowkeys]
+src.git = "https://github.com/TimaFrolov/wshowkeys"
+fetch.github = "TimaFrolov/wshowkeys"
+
+[neozoom-lua]
+src.git = "https://github.com/nyngwang/NeoZoom.lua"
+fetch.github = "nyngwang/NeoZoom.lua"
+
+[pterodactyl-wings]
+src.github = "pterodactyl/wings"
+fetch.github = "pterodactyl/wings"
+
+[pterodactyl-panel]
+src.github = "pterodactyl/panel"
+fetch.github = "pterodactyl/panel"

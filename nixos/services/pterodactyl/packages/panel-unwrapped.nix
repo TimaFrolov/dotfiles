@@ -1,10 +1,14 @@
 {
   stdenvNoCC,
-  php,
+  php83,
   src,
-  panel-assets,
+  callPackage,
   version,
 }:
+let
+  panel-assets = callPackage ./panel-assets.nix { inherit version src; };
+  php = php83.withExtensions (e: e.enabled);
+in
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "pterodactyl-panel";
   inherit version src;

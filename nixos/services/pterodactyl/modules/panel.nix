@@ -1,4 +1,3 @@
-self:
 {
   config,
   lib,
@@ -75,8 +74,6 @@ in
 
     package = lib.mkOption {
       type = lib.types.package;
-      default = self.packages.${pkgs.stdenv.hostPlatform.system}.panel;
-      defaultText = lib.literalExpression "The `panel` package of the pterodactyl flake";
       apply = p: p.override { dataDir = cfg.dataDir; };
       description = "The Pterodactyl Panel package to use.";
     };

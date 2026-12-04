@@ -1,8 +1,6 @@
-self:
 {
   config,
   lib,
-  pkgs,
   ...
 }:
 let
@@ -14,7 +12,6 @@ in
 
     package = lib.mkOption {
       type = lib.types.package;
-      default = self.packages.${pkgs.stdenv.hostPlatform.system}.wings;
       description = "The Wings daemon package to use.";
     };
 

@@ -1,11 +1,16 @@
 {
   stdenvNoCC,
-  panel-unwrapped,
+  src,
+  version,
+  callPackage,
   dataDir ? "/var/www/pterodactyl",
 }:
+let
+  panel-unwrapped = callPackage ./panel-unwrapped.nix { inherit src version; };
+in
 stdenvNoCC.mkDerivation {
   pname = "pterodactyl-panel";
-  inherit (panel-unwrapped) version;
+  inherit version;
 
   dontUnpack = true;
   dontConfigure = true;

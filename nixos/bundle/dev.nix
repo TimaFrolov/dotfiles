@@ -22,6 +22,7 @@
     nixd
     bubblewrap
     nixfmt
+    nvfetcher
   ];
 
   programs.direnv = {

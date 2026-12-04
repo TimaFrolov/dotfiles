@@ -42,10 +42,6 @@
       url = "github:catppuccin/nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    waybar = {
-      url = "github:alexays/waybar";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
     jail-nix.url = "sourcehut:~alexdavid/jail.nix";
     ## Custom locale
     en_RU = {
@@ -64,14 +60,6 @@
       url = ./secrets;
       flake = false;
     };
-
-    # Services
-    pterodactyl = {
-      url = ./nixos/services/pterodactyl;
-      inputs.nixpkgs.follows = "nixpkgs";
-      inputs.systems.follows = "systems";
-      inputs.flake-parts.follows = "flake-parts";
-    };
   };
 
   outputs =
@@ -85,7 +73,6 @@
       en_RU,
       jail-nix,
       nixvim,
-      waybar,
       agenix,
       ...
     }:
@@ -96,8 +83,17 @@
       nixpkgs-modules = [
         {
           nixpkgs.overlays = [
-            waybar.overlays.default
             agenix.overlays.default
+            (final: prev: {
+              nv-sources = import ./_sources/generated.nix {
+                inherit (final)
+                  fetchgit
+                  fetchurl
+                  fetchFromGitHub
+                  dockerTools
+                  ;
+              };
+            })
           ];
         }
         ./nixos/package/options.nix
@@ -193,15 +189,14 @@
             pkgs.runCommand "nixf-diagnose-check" { nativeBuildInputs = [ pkgs.nixf-diagnose ]; }
               ''
                 set -euo pipefail
-                for file in $(find "${./.}" -name '*.nix'); do
-                  nixf-diagnose "$file"
-                done
+                find "${./.}" -path "${./.}/_sources" -prune -or -name '*.nix' -exec nixf-diagnose {} +
                 touch "$out"
               '';
           nixfmt = pkgs.runCommand "nixfmt-check" { nativeBuildInputs = [ self'.formatter ]; } ''
             set -euo pipefail
             cp -r "${./.}" work
             chmod -R u+w work
+            rm -rf work/_sources
             treefmt --ci --tree-root "$PWD/work"
             touch "$out"
           '';
