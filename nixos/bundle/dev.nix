@@ -23,6 +23,7 @@
     bubblewrap
     nixfmt
     nvfetcher
+    ast-grep
   ];
 
   programs.direnv = {

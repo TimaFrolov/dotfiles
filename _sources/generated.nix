@@ -6,6 +6,18 @@
   dockerTools,
 }:
 {
+  ast-grep-skill = {
+    pname = "ast-grep-skill";
+    version = "0613dc7f82bbfb3b557380b54726b92f73358460";
+    src = fetchFromGitHub {
+      owner = "ast-grep";
+      repo = "agent-skill";
+      rev = "0613dc7f82bbfb3b557380b54726b92f73358460";
+      fetchSubmodules = false;
+      sha256 = "sha256-HFZVX/UYsct8EMtkczBGJNr9RjjDz77zY6SHS1WlKkc=";
+    };
+    date = "2026-11-03";
+  };
   neozoom-lua = {
     pname = "neozoom-lua";
     version = "c97a0197548c1e9b559e4fa41ab3f7782c93e613";

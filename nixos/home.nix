@@ -15,7 +15,7 @@
   ++ lib.optional (osConfig.hardware.graphics.enable or false) home/bundle/desktop.nix
   ++ lib.optional (osConfig.tima.dev.nvim or false) home/nvim
   ++ lib.optionals (osConfig.tima.dev.enable or false) [
-    home/package/crush.nix
+    home/package/crush
     home/package/jail.nix
   ];
 

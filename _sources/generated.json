@@ -1,4 +1,25 @@
 {
+    "ast-grep-skill": {
+        "cargoLock": null,
+        "date": "2026-11-03",
+        "extract": null,
+        "name": "ast-grep-skill",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "deepClone": false,
+            "fetchSubmodules": false,
+            "leaveDotGit": false,
+            "name": null,
+            "owner": "ast-grep",
+            "repo": "agent-skill",
+            "rev": "0613dc7f82bbfb3b557380b54726b92f73358460",
+            "sha256": "sha256-HFZVX/UYsct8EMtkczBGJNr9RjjDz77zY6SHS1WlKkc=",
+            "sparseCheckout": [],
+            "type": "github"
+        },
+        "version": "0613dc7f82bbfb3b557380b54726b92f73358460"
+    },
     "neozoom-lua": {
         "cargoLock": null,
         "date": "2024-04-18",
