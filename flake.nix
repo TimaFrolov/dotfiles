@@ -7,7 +7,7 @@
     ];
     extra-trusted-public-keys = [
       "cache.nixos-cuda.org:74DUi4Ye579gUqzH4ziL9IyiJBlDpMRn9MBN8oNan9M="
-      "dekstop.timafrolov.me:9PDPi2IcJs15pae+EfPsZsLqz0kitJNhO4UOp861p7g="
+      "desktop.timafrolov.me:9PDPi2IcJs15pae+EfPsZsLqz0kitJNhO4UOp861p7g="
     ];
   };
 
