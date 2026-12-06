@@ -3,12 +3,12 @@
   lib,
   config,
   osConfig,
-  jail,
+  mylib,
   ...
 }:
 {
   home.packages = [
-    (jail pkgs "jail" (osConfig.users.users.${config.home.username}.shell or pkgs.zsh) (
+    (mylib.jail pkgs "jail" (osConfig.users.users.${config.home.username}.shell or pkgs.zsh) (
       combinators:
       with combinators;
       lib.optional (osConfig.networking or { } ? hostName) (set-hostname osConfig.networking.hostName)

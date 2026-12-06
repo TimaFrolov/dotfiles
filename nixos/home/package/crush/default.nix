@@ -4,7 +4,7 @@
   lib,
   config,
   osConfig,
-  jail,
+  mylib,
   ...
 }:
 let
@@ -41,43 +41,41 @@ let
         fi
       '';
   };
-  crush-sandbox =
-    (jail pkgs "crush" crush-devshell (
-      combinators:
-      with combinators;
-      lib.optional (osConfig.networking or { } ? hostName) (set-hostname osConfig.networking.hostName)
-      ++ [
-        network
-        no-new-session
-        (fwd-env "EDITOR")
-        (fwd-env "XDG_RUNTIME_DIR")
+  crush-sandbox = mylib.jail pkgs "crush" crush-devshell (
+    combinators:
+    with combinators;
+    lib.optional (osConfig.networking or { } ? hostName) (set-hostname osConfig.networking.hostName)
+    ++ [
+      network
+      no-new-session
+      (fwd-env "EDITOR")
+      (fwd-env "XDG_RUNTIME_DIR")
 
-        (readonly (noescape "~/.config/crush"))
-        (readonly (noescape ''"${config.age.secrets.nanogpt.path}"''))
-        (readonly (noescape "~/.local/share/nix/trusted-settings.json"))
-        # (readonly (noescape "~/.config/git"))
-        (persist "crush" (noescape "~/.config/gh"))
-        (persist "crush" (noescape "~/.config/git"))
+      (readonly (noescape "~/.config/crush"))
+      (readonly (noescape ''"${config.age.secrets.nanogpt.path}"''))
+      (readonly (noescape "~/.local/share/nix/trusted-settings.json"))
+      # (readonly (noescape "~/.config/git"))
+      (persist "crush" (noescape "~/.config/gh"))
+      (persist "crush" (noescape "~/.config/git"))
 
-        (create-readwrite (noescape "~/.local/share/crush"))
-        (create-readwrite (noescape "~/.local/state/crush"))
-        (create-readwrite (noescape "~/.cache/crush"))
-        (create-readwrite (noescape "~/.local/share/uv"))
-        (create-readwrite (noescape "~/.cache/uv"))
+      (create-readwrite (noescape "~/.local/share/crush"))
+      (create-readwrite (noescape "~/.local/state/crush"))
+      (create-readwrite (noescape "~/.cache/crush"))
+      (create-readwrite (noescape "~/.local/share/uv"))
+      (create-readwrite (noescape "~/.cache/uv"))
 
-        (readonly-paths-from-var "ROBIND_DIRS" ":")
-        (mount-cwd-git-dir "GITDIR_RW")
-        (readonly-paths-from-var "FORTIFY_RO" ":")
+      (readonly-paths-from-var "ROBIND_DIRS" ":")
+      (mount-cwd-git-dir "GITDIR_RW")
+      (readonly-paths-from-var "FORTIFY_RO" ":")
 
-        (readonly "/nix")
-        (readonly "/etc/nix")
-        (readonly "/etc/static/nix")
-        (add-ro-bin-path "/run/current-system/sw")
-        (add-ro-bin-path "/etc/profiles/per-user/${config.home.username}")
-      ]
-      ++ lib.optional (osConfig.programs.nix-ld.enable or false) (readonly "/lib64")
-    )).overrideAttrs
-      { inherit (crush-pkg) version; };
+      (readonly "/nix")
+      (readonly "/etc/nix")
+      (readonly "/etc/static/nix")
+      (add-ro-bin-path "/run/current-system/sw")
+      (add-ro-bin-path "/etc/profiles/per-user/${config.home.username}")
+    ]
+    ++ lib.optional (osConfig.programs.nix-ld.enable or false) (readonly "/lib64")
+  );
 in
 {
   imports = [

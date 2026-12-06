@@ -42,7 +42,7 @@
       url = "github:catppuccin/nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    jail-nix.url = "sourcehut:~alexdavid/jail.nix";
+    jail-nix.url = "sourcehut:~timafrolov/jail.nix";
     ## Custom locale
     en_RU = {
       url = "github:timafrolov/en_ru";
@@ -78,8 +78,8 @@
     }:
     let
       inherit (nixpkgs) lib;
+      mylib = import ./nixos/lib inputs;
       nixpkgs-patched = system: nixpkgs-patcher.lib.patchNixpkgs { inherit inputs system; };
-      jail = import ./nixos/lib/jail jail-nix;
       nixpkgs-modules = [
         {
           nixpkgs.overlays = [
@@ -114,7 +114,7 @@
           {
             home-manager.useGlobalPkgs = true;
             home-manager.useUserPackages = true;
-            home-manager.extraSpecialArgs = { inherit jail inputs; };
+            home-manager.extraSpecialArgs = { inherit mylib inputs; };
             home-manager.users = lib.genAttrs users (username: {
               imports = home-modules { inherit username; };
             });
@@ -173,7 +173,7 @@
             home-manager.lib.homeManagerConfiguration {
               pkgs = import (nixpkgs-patched system) { inherit system; };
               extraSpecialArgs = {
-                inherit jail inputs;
+                inherit mylib inputs;
                 osConfig = { };
               };
               modules = nixpkgs-modules ++ home-modules { username = "tima"; };
