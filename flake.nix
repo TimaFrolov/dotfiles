@@ -120,11 +120,23 @@
             });
           }
           en_RU.nixosModules.default
-          {
-            nix.settings = {
-              inherit ((import "${self}/flake.nix").nixConfig) extra-substituters extra-trusted-public-keys;
-            };
-          }
+          (
+            { config, ... }:
+            let
+              cudaFilter = lib.const (
+                if (config.hardware.nvidia.enabled) then
+                  lib.id
+                else
+                  lib.filter (s: isNull (builtins.match ".*cuda.*" s))
+              );
+            in
+            {
+              nix.settings = lib.mapAttrs cudaFilter {
+                inherit ((import "${self}/flake.nix").nixConfig) extra-substituters extra-trusted-public-keys;
+
+              };
+            }
+          )
         ];
       nixosSystem =
         attrs:
