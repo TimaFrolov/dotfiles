@@ -26,6 +26,10 @@
       url = "https://github.com/NixOS/nixpkgs/pull/589904.diff";
       flake = false;
     };
+    nixpkgs-patch-discord-updater = {
+      url = "https://github.com/NixOS/nixpkgs/pull/596428.diff";
+      flake = false;
+    };
 
     # Home manager, development inputs, GUI packages
     home-manager = {

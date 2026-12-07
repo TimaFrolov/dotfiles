@@ -134,6 +134,18 @@
         "type": "github"
       }
     },
+    "nixpkgs-patch-discord-updater": {
+      "flake": false,
+      "locked": {
+        "narHash": "sha256-aX14Pl/4mz2R0DmrlnYgioPWK3QWDLIiDzOnlELj9LU=",
+        "type": "file",
+        "url": "https://github.com/NixOS/nixpkgs/pull/596428.diff"
+      },
+      "original": {
+        "type": "file",
+        "url": "https://github.com/NixOS/nixpkgs/pull/596428.diff"
+      }
+    },
     "nixpkgs-patch-jvb-fix": {
       "flake": false,
       "locked": {
@@ -196,6 +208,7 @@
         "home-manager": "home-manager",
         "jail-nix": "jail-nix",
         "nixpkgs": "nixpkgs",
+        "nixpkgs-patch-discord-updater": "nixpkgs-patch-discord-updater",
         "nixpkgs-patch-jvb-fix": "nixpkgs-patch-jvb-fix",
         "nixpkgs-patcher": "nixpkgs-patcher",
         "nixvim": "nixvim",
