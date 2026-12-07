@@ -70,6 +70,8 @@ in
         "AS-HETZNER"
         "AS-AMAZON"
         "AS40509" # Fly.io
+        "AS60068" # Datacamp
+        "AS63949" # Akami Connected Cloud
       ];
     };
   };
