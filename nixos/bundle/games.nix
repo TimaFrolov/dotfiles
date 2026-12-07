@@ -13,7 +13,12 @@
     wljoywake
     protontricks
     r2modman
-    prismlauncher
+    (prismlauncher.override {
+      jdks = [
+        jdk21
+        jdk25
+      ];
+    })
   ];
   nixpkgs.config.allowUnfreePackages = [
     "steam"
