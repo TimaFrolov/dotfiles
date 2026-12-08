@@ -44,7 +44,9 @@
               '').outPath;
             on-timeout =
               (pkgs.writeShellScript "pw-idle" ''
-                wpctl get-volume @DEFAULT_AUDIO_SINK@ | grep MUTED | wc -l > ${state-file}
+                if [ ! -e ${state-file} ]; then
+                  wpctl get-volume @DEFAULT_AUDIO_SINK@ | grep MUTED | wc -l > ${state-file};
+                fi
                 wpctl set-mute @DEFAULT_AUDIO_SINK@ 1
               '').outPath;
             timeout = 1200;
