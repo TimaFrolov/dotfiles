@@ -19,7 +19,7 @@ trap 'rm -f "$TMPFILE"' EXIT
 
 nft delete table inet ivpn 2>/dev/null || true
 
-SET_ELEMENTS="$(bgpq4 -4 -F "%n/%l\n" "${ASNS[@]}" | \
+SET_ELEMENTS="$(bgpq4 -4 -h whois.radb.net -F "%n/%l\n" "${ASNS[@]}" | \
   iprange --optimize | \
   sed 's/^/      /; s/$/,/' | \
   sed '$ s/,$//')"
