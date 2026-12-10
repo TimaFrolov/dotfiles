@@ -8,15 +8,15 @@
 {
   ast-grep-skill = {
     pname = "ast-grep-skill";
-    version = "0613dc7f82bbfb3b557380b54726b92f73358460";
+    version = "eeaf83b410a230308f611dccdb8c701c1c667e20";
     src = fetchFromGitHub {
       owner = "ast-grep";
       repo = "agent-skill";
-      rev = "0613dc7f82bbfb3b557380b54726b92f73358460";
+      rev = "eeaf83b410a230308f611dccdb8c701c1c667e20";
       fetchSubmodules = false;
-      sha256 = "sha256-HFZVX/UYsct8EMtkczBGJNr9RjjDz77zY6SHS1WlKkc=";
+      sha256 = "sha256-ShhAUE04pn/Rj1L2B0z31fg6cO7V3vAzrYV8ub90QU4=";
     };
-    date = "2026-11-03";
+    date = "2026-12-10";
   };
   neozoom-lua = {
     pname = "neozoom-lua";
