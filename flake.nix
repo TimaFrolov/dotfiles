@@ -71,7 +71,6 @@
       flake-parts,
       home-manager,
       en_RU,
-      jail-nix,
       nixvim,
       agenix,
       ...
