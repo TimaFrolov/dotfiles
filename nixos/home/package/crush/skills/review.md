@@ -60,6 +60,12 @@ Use best judgement when processing the request.
 
 - O(n^2) on unbounded data, N+1 queries, blocking I/O on hot paths
 
+**Reinventing the wheel** - Look for functions that could be replaced by one already provided by the core library, framework, or another dependency.
+
+- Hand-rolled helpers that duplicate a standard library, framework, or dependency function
+- Complex custom implementations where the framework already offers an equivalent
+- There is no need to write complex functions if the framework already provides them; prefer the existing API for simplicity, correctness, and performance unless there's a concrete reason not to
+
 **Behavior Changes** - If a behavioral change is introduced, raise it (especially if it's possibly unintentional).
 
 ## Before You Flag Something
@@ -95,3 +101,27 @@ If you're uncertain about something and can't verify it with these tools, say "I
 4. Your tone should be matter-of-fact and not accusatory or overly positive. It should read as a helpful AI assistant suggestion without sounding too much like a human reviewer.
 5. Write so the reader can quickly understand the issue without reading too closely.
 6. AVOID flattery, do not give any comments that are not helpful to the reader. Avoid phrasing like "Great job ...", "Thanks for ...".
+
+## Session Efficiency
+
+### Diff review
+
+- For PRs >500 changed lines: get `git diff --stat` first, then delegate
+  area-scoped reviews to parallel subagents; main context reads only the
+  1-2 files where a bug is suspected.
+- Never page through a large diff with head/sed slices.
+
+### Builds
+
+- Always capture build output to a file:
+  `nix build ... >/dev/null 2>/tmp/nix.log || tail -20 /tmp/nix.log`
+  (fetch progress bars can dominate context).
+
+### Tool hygiene
+
+- One query per fact; cache results in-conversation. No near-duplicate greps.
+
+### Persistence
+
+- Write findings + reproducers to a scratch file (tmp/) as soon as confirmed;
+  enables cheap resumption after context compaction.

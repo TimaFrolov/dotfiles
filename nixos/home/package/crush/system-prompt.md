@@ -27,27 +27,3 @@
   information about relevant paths. (e.g. nix flake metadata --json)
 - To get the local store path of a flake input, use:
   `nix eval --expr "(builtins.getFlake (toString ./.))" --apply 'flake: flake.inputs.<input-name>.outPath' --raw --impure`
-
-# Session efficiency rules (code review sessions)
-
-## Diff review
-
-- For PRs >500 changed lines: get `git diff --stat` first, then delegate
-  area-scoped reviews to parallel subagents; main context reads only the
-  1-2 files where a bug is suspected.
-- Never page through a large diff with head/sed slices.
-
-## Builds
-
-- Always capture build output to a file:
-  `nix build ... >/dev/null 2>/tmp/nix.log || tail -20 /tmp/nix.log`
-  (fetch progress bars can dominate context).
-
-## Tool hygiene
-
-- One query per fact; cache results in-conversation. No near-duplicate greps.
-
-## Persistence
-
-- Write findings + reproducers to a scratch file (tmp/) as soon as confirmed;
-  enables cheap resumption after context compaction.
