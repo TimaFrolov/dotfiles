@@ -6,3 +6,4 @@ compile_commands.json
 .direnv/
 .envrc
 /result
+__pycache__/

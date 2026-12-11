@@ -104,6 +104,11 @@ in
           {
             name = "DeepSeek V4.1 Flash Thinking";
             id = "deepseek/deepseek-v4.1-flash:thinking";
+            pricing = {
+              input = 0.0387;
+              output = 0.4;
+              cache_hit = 0.0089;
+            };
           }
         ];
       };
