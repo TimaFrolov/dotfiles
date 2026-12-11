@@ -20,6 +20,27 @@
         },
         "version": "eeaf83b410a230308f611dccdb8c701c1c667e20"
     },
+    "catppuccin-crush": {
+        "cargoLock": null,
+        "date": "2026-09-24",
+        "extract": null,
+        "name": "catppuccin-crush",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "deepClone": false,
+            "fetchSubmodules": false,
+            "leaveDotGit": false,
+            "name": null,
+            "owner": "gurnben",
+            "repo": "catppuccin-crush",
+            "rev": "13ae7528c462b83a7290e4329153f6e5f055282d",
+            "sha256": "sha256-4vj0lYXICCFbTxXR9slxfJZZFmgzu0QT2atloTVjHjA=",
+            "sparseCheckout": [],
+            "type": "github"
+        },
+        "version": "13ae7528c462b83a7290e4329153f6e5f055282d"
+    },
     "neozoom-lua": {
         "cargoLock": null,
         "date": "2024-04-18",

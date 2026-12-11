@@ -111,6 +111,7 @@ in
       options = {
         disable_provider_auto_update = true;
         auto_lsp = true;
+        tui.active_theme = "catppuccin-${config.catppuccin.flavor}";
       };
 
       permissions.allowed_tools = [
@@ -155,4 +156,8 @@ in
   };
 
   xdg.configFile."crush/CRUSH.md".source = ./system-prompt.md;
+  xdg.configFile."crush/themes" = {
+    source = "${pkgs.nv-sources.catppuccin-crush.src}/themes";
+    recursive = true;
+  };
 }

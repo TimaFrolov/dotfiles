@@ -18,6 +18,18 @@
     };
     date = "2026-12-10";
   };
+  catppuccin-crush = {
+    pname = "catppuccin-crush";
+    version = "13ae7528c462b83a7290e4329153f6e5f055282d";
+    src = fetchFromGitHub {
+      owner = "gurnben";
+      repo = "catppuccin-crush";
+      rev = "13ae7528c462b83a7290e4329153f6e5f055282d";
+      fetchSubmodules = false;
+      sha256 = "sha256-4vj0lYXICCFbTxXR9slxfJZZFmgzu0QT2atloTVjHjA=";
+    };
+    date = "2026-09-24";
+  };
   neozoom-lua = {
     pname = "neozoom-lua";
     version = "c97a0197548c1e9b559e4fa41ab3f7782c93e613";

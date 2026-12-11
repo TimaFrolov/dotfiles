@@ -17,3 +17,7 @@ fetch.github = "pterodactyl/panel"
 [ast-grep-skill]
 src.git = "https://github.com/ast-grep/agent-skill"
 fetch.github = "ast-grep/agent-skill"
+
+[catppuccin-crush]
+src.git = "https://github.com/gurnben/catppuccin-crush"
+fetch.github = "gurnben/catppuccin-crush"
